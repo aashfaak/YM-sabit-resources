@@ -1400,3 +1400,11 @@ dialog .cursor-ring {
   background: #7cf80c;
   color: #000;
 }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.socials i {
+  font-size: 1.2rem;
+}
