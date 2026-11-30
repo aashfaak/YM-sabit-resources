@@ -1370,3 +1370,23 @@ dialog .cursor-ring {
 .cursor-ring {
   display: none !important;
 }
+/* mobile: copy button নম্বরের পাশে */
+@media (max-width: 820px) {
+  .wallet {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+  .wallet > span {
+    grid-column: 1 / -1;
+  }
+  .wallet strong {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  .wallet button {
+    margin: 0;
+    justify-self: end;
+    white-space: nowrap;
+  }
+}

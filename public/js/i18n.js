@@ -42,7 +42,7 @@ export const text = {
     supportTitle: "ভালো লাগলে পাশে থাকুন",
     supportText:
       "সব ফাইল ফ্রি থাকবে। খুশি হয়ে কিছু দিতে চাইলে এই নম্বরে Send Money করুন।",
-    copyNo: "নম্বর কপি করুন",
+    copyNo: "কপি",
     bkash: "বিকাশ",
     nagad: "নগদ",
     demo: "ডেমো mode: resource ও নম্বরগুলো নমুনা, আসল না।",
@@ -92,7 +92,7 @@ export const text = {
     supportTitle: "Enjoying it? Chip in",
     supportText:
       "Every file stays free. If you feel like giving something, use Send Money to this number.",
-    copyNo: "Copy number",
+    copyNo: "Copy",
     bkash: "bKash",
     nagad: "Nagad",
     demo: "Demo mode: these resources and numbers are samples, not real.",
