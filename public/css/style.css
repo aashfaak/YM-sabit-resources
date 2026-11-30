@@ -1080,3 +1080,116 @@ dialog .cursor-ring {
 .demo {
   display: none !important;
 }
+/* ===== brand রং, logo, help section ===== */
+:root {
+  --violet: #7cf80c;
+  --pink: #b8ff14;
+  --amber: #b8ff14;
+  --teal: #7cf80c;
+  --bg: #f6f9f1;
+  --ink: #0a0d07;
+  --muted: #4c5544;
+  --line: #dce6d0;
+  --accent: #2f6b00;
+  --tag: #e6fbd3;
+}
+:root[data-theme="dark"] {
+  --bg: #000;
+  --surface: #11140e;
+  --glass: rgb(10 12 8 / 0.78);
+  --ink: #fff;
+  --muted: #b4bcaa;
+  --line: #2a3222;
+  --accent: #96ff2e;
+  --tag: #1d2e0c;
+}
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #000;
+}
+.aurora i {
+  opacity: 0.18;
+}
+.has-fx body::before {
+  background: radial-gradient(
+    320px at var(--mx) var(--my),
+    rgb(124 248 12 / 0.13),
+    transparent
+  );
+}
+.cursor-ring.big::after {
+  background: rgb(124 248 12 / 0.18);
+}
+.shine {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent),
+    #65c80a,
+    var(--accent)
+  );
+}
+.btn {
+  background: linear-gradient(120deg, #7cf80c, #b8ff14);
+  color: #000;
+  box-shadow: none;
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--ink);
+}
+.chips button[aria-pressed="true"],
+.file-go {
+  color: #000;
+}
+.screen {
+  background: #000;
+  border: 2px solid #7cf80c;
+}
+.screen .play {
+  background: #7cf80c;
+}
+.screen .play::after {
+  background: #000;
+}
+.bar i {
+  background: #7cf80c;
+}
+.float {
+  --c: #7cf80c !important;
+}
+.media {
+  background: radial-gradient(circle at 20% 0%, #2c5a06, #000 70%);
+}
+.media-mark {
+  color: #7cf80c;
+}
+.support {
+  background: #000;
+  border: 1.5px solid #7cf80c;
+}
+.support h2 {
+  color: #7cf80c;
+}
+.wallet.bkash,
+.wallet.nagad {
+  border-left-color: #7cf80c;
+}
+.help {
+  padding-bottom: 3rem;
+}
+.help ul {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  padding: 0;
+  list-style: none;
+}
+.help li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid #7cf80c;
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem;
+}

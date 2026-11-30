@@ -1,92 +1,147 @@
 <!doctype html>
 <html lang="bn">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>YM Sabit রিসোর্স</title>
-  <meta name="description" content="YM Sabit-এর ভিডিওর সব ফাইল ও বিস্তারিত, ফ্রিতে ডাউনলোড করুন।">
-  <meta property="og:title" content="YM Sabit রিসোর্স">
-  <meta property="og:description" content="ভিডিও দেখুন, ফাইল নিয়ে যান। সব ফ্রি।">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%237048f5'/><path d='M12 9l12 7-12 7z' fill='%23fff'/></svg>">
-  <script src="js/prefs.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p id="demo" class="demo" data-t="demo" hidden></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>YM Sabit রিসোর্স</title>
+    <meta
+      name="description"
+      content="YM Sabit-এর ভিডিওর সব ফাইল ও বিস্তারিত, ফ্রিতে ডাউনলোড করুন।"
+    />
+    <meta property="og:title" content="YM Sabit রিসোর্স" />
+    <meta
+      property="og:description"
+      content="ভিডিও দেখুন, ফাইল নিয়ে যান। সব ফ্রি।"
+    />
+    <link rel="icon" href="img/favicon.png" />
+    <script src="js/prefs.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p id="demo" class="demo" data-t="demo" hidden></p>
 
-  <header class="topbar">
-    <nav class="wrap nav">
-      <a class="brand" href="./"><span class="logo" aria-hidden="true"></span><span data-site-name>YM Sabit রিসোর্স</span></a>
-      <div class="nav-links">
-        <a href="#library" data-t="all"></a>
-        <a href="#support" data-t="support" data-support-link hidden></a>
-        <a data-channel data-t="youtube" target="_blank" rel="noopener" hidden></a>
+    <header class="topbar">
+      <nav class="wrap nav">
+        <a class="brand" href="./"
+          ><img class="logo-img" src="img/logo.png" alt="YM" /> ><span
+            data-site-name
+            >YM Sabit রিসোর্স</span
+          ></a
+        >
+        <div class="nav-links">
+          <a href="#library" data-t="all"></a>
+          <a href="#support" data-t="support" data-support-link hidden></a>
+          <a
+            data-channel
+            data-t="youtube"
+            target="_blank"
+            rel="noopener"
+            hidden
+          ></a>
+        </div>
+        <div class="tools">
+          <button id="lang" class="pill" data-t-label="langBtn"></button>
+          <button id="theme" class="pill icon" data-t-label="themeBtn">
+            <span class="sun-moon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="wrap hero" id="top">
+      <div class="hero-copy">
+        <h1>
+          <span data-t="hero1"></span>
+          <span class="shine" data-t="hero2"></span>
+        </h1>
+        <p data-t="sub"></p>
+        <div class="actions">
+          <a class="btn" href="#library" data-magnet data-t="browse"></a>
+          <a
+            class="btn ghost"
+            data-channel
+            data-magnet
+            data-t="channel"
+            target="_blank"
+            rel="noopener"
+            hidden
+          ></a>
+        </div>
       </div>
-      <div class="tools">
-        <button id="lang" class="pill" data-t-label="langBtn"></button>
-        <button id="theme" class="pill icon" data-t-label="themeBtn"><span class="sun-moon" aria-hidden="true"></span></button>
+      <div class="stage" aria-hidden="true">
+        <div class="screen">
+          <span class="play"></span><span class="bar"><i></i></span>
+        </div>
+        <span class="float f1">PDF</span>
+        <span class="float f2">ZIP</span>
+        <span class="float f3">APK</span>
+        <span class="float f4">PSD</span>
+        <span class="float f5">MP4</span>
       </div>
+    </section>
+
+    <main id="library" class="wrap library">
+      <div class="library-head">
+        <h2 data-t="all"></h2>
+        <input
+          id="search"
+          type="search"
+          data-t-placeholder="search"
+          data-t-label="search"
+        />
+        <select id="sort" data-t-label="newest">
+          <option value="new" data-t="newest"></option>
+          <option value="popular" data-t="popular"></option>
+        </select>
+      </div>
+      <div id="chips" class="chips"></div>
+      <p id="status" class="status" role="status"></p>
+      <div id="grid" class="grid"></div>
+    </main>
+
+    <section id="support" class="wrap support" hidden>
+      <div>
+        <h2 data-t="supportTitle"></h2>
+        <p data-t="supportText"></p>
+      </div>
+      <div id="wallets" class="wallets"></div>
+    </section>
+
+    <footer class="wrap footer">
+      <span data-site-name>YM Sabit রিসোর্স</span>
+      <a
+        data-channel
+        data-t="youtube"
+        target="_blank"
+        rel="noopener"
+        hidden
+      ></a>
+    </footer>
+
+    <nav class="dock">
+      <a href="#top" data-t="home"></a>
+      <a href="#library" data-t="all"></a>
+      <a href="#support" data-t="support" data-support-link hidden></a>
+      <a
+        data-channel
+        data-t="youtube"
+        target="_blank"
+        rel="noopener"
+        hidden
+      ></a>
     </nav>
-  </header>
 
-  <section class="wrap hero" id="top">
-    <div class="hero-copy">
-      <h1><span data-t="hero1"></span> <span class="shine" data-t="hero2"></span></h1>
-      <p data-t="sub"></p>
-      <div class="actions">
-        <a class="btn" href="#library" data-magnet data-t="browse"></a>
-        <a class="btn ghost" data-channel data-magnet data-t="channel" target="_blank" rel="noopener" hidden></a>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="screen"><span class="play"></span><span class="bar"><i></i></span></div>
-      <span class="float f1">PDF</span>
-      <span class="float f2">ZIP</span>
-      <span class="float f3">APK</span>
-      <span class="float f4">PSD</span>
-      <span class="float f5">MP4</span>
-    </div>
-  </section>
-
-  <main id="library" class="wrap library">
-    <div class="library-head">
-      <h2 data-t="all"></h2>
-      <input id="search" type="search" data-t-placeholder="search" data-t-label="search">
-      <select id="sort" data-t-label="newest">
-        <option value="new" data-t="newest"></option>
-        <option value="popular" data-t="popular"></option>
-      </select>
-    </div>
-    <div id="chips" class="chips"></div>
-    <p id="status" class="status" role="status"></p>
-    <div id="grid" class="grid"></div>
-  </main>
-
-  <section id="support" class="wrap support" hidden>
-    <div>
-      <h2 data-t="supportTitle"></h2>
-      <p data-t="supportText"></p>
-    </div>
-    <div id="wallets" class="wallets"></div>
-  </section>
-
-  <footer class="wrap footer">
-    <span data-site-name>YM Sabit রিসোর্স</span>
-    <a data-channel data-t="youtube" target="_blank" rel="noopener" hidden></a>
-  </footer>
-
-  <nav class="dock">
-    <a href="#top" data-t="home"></a>
-    <a href="#library" data-t="all"></a>
-    <a href="#support" data-t="support" data-support-link hidden></a>
-    <a data-channel data-t="youtube" target="_blank" rel="noopener" hidden></a>
-  </nav>
-
-  <dialog id="detail" aria-labelledby="detailTitle"></dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="js/app.js"></script>
-</body>
+    <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>

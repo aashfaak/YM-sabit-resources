@@ -11,4 +11,4 @@ export const firebaseConfig = {
 };
 
 // Cloudinary cloud name (শুধু নিজের thumbnail upload করতে চাইলে লাগবে)
-export const cloudinaryCloudName = "";
+export const cloudinaryCloudName = "ijidbwed";
