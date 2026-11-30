@@ -1193,3 +1193,112 @@ dialog .cursor-ring {
   border-radius: 18px;
   padding: 1.1rem 1.25rem;
 }
+.screen {
+  cursor: pointer;
+}
+.screen .play {
+  padding: 0;
+  cursor: pointer;
+}
+.float {
+  pointer-events: none;
+}
+.stage.playing .float {
+  display: none;
+}
+.stage.playing .screen {
+  inset: 50% 0 auto 0;
+  translate: 0 -50%;
+  aspect-ratio: 16/9;
+  transform: none;
+  overflow: hidden;
+  cursor: auto;
+}
+.screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cause {
+  text-align: center;
+  padding: 1rem 0 3rem;
+}
+.cause h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+.cause-lead {
+  max-width: 55ch;
+  margin: 0 auto;
+  color: var(--muted);
+}
+.cause-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  margin: 1.75rem 0 1.25rem;
+}
+.cause-grid article {
+  position: relative;
+  padding: 1.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  transition:
+    transform 0.18s ease-out,
+    border-color 0.2s;
+}
+.cause-grid article:hover {
+  border-color: #7cf80c;
+}
+.cause-grid span {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+  border-radius: 20px;
+  font-size: 2rem;
+  background: #7cf80c;
+}
+.cause-grid h3 {
+  margin: 0 0 0.25rem;
+}
+.cause-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+.cause-end {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+/* ছোট wallet card */
+.support {
+  padding: 1.5rem 1.75rem;
+  gap: 1.5rem;
+  border-radius: 24px;
+}
+.support h2 {
+  font-size: 1.5rem;
+}
+.wallets {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0.75rem;
+}
+.wallet {
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  border-left-width: 5px;
+  gap: 0;
+  font-size: 0.9rem;
+}
+.wallet strong {
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+.wallet button {
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+}

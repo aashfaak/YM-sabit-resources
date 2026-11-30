@@ -77,9 +77,10 @@
           ></a>
         </div>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="screen">
-          <span class="play"></span><span class="bar"><i></i></span>
+      <div class="stage">
+        <div class="screen" id="heroScreen">
+          <button class="play" aria-label="ভিডিও চালান"></button
+          ><span class="bar"><i></i></span>
         </div>
         <span class="float f1">PDF</span>
         <span class="float f2">ZIP</span>
@@ -107,6 +108,29 @@
       <p id="status" class="status" role="status"></p>
       <div id="grid" class="grid"></div>
     </main>
+
+    <section class="wrap cause">
+      <h2 data-t="causeTitle"></h2>
+      <p class="cause-lead" data-t="causeText"></p>
+      <div class="cause-grid">
+        <article data-tilt>
+          <span aria-hidden="true">📚</span>
+          <h3 data-t="c1"></h3>
+          <p data-t="c1d"></p>
+        </article>
+        <article data-tilt>
+          <span aria-hidden="true">🍚</span>
+          <h3 data-t="c2"></h3>
+          <p data-t="c2d"></p>
+        </article>
+        <article data-tilt>
+          <span aria-hidden="true">🤝</span>
+          <h3 data-t="c3"></h3>
+          <p data-t="c3d"></p>
+        </article>
+      </div>
+      <p class="cause-end" data-t="causeEnd"></p>
+    </section>
 
     <section id="support" class="wrap support" hidden>
       <div>
