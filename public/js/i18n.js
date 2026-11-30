@@ -1,6 +1,7 @@
 // Site-এর সব লেখা এখানে। বদলাতে চাইলে শুধু এই ফাইল।
 export const text = {
   bn: {
+    follow: "আমাদের সাথে থাকুন",
     causeTitle: "আপনার ছোট সাহায্য, কারো মুখে হাসি",
     causeText: "আপনার ডোনেশন আমরা ভালো কাজে ব্যবহার করব, মানুষের পাশে দাঁড়াব।",
     c1: "পড়াশোনা",
@@ -50,6 +51,7 @@ export const text = {
     langBtn: "English-এ দেখুন",
   },
   en: {
+    follow: "Follow us",
     causeTitle: "Your small help can bring a smile",
     causeText:
       "We will use your donation for good causes and to stand beside people.",

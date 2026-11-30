@@ -1378,3 +1378,25 @@ dialog .cursor-ring {
     white-space: nowrap;
   }
 }
+.socials {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+.socials div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.socials a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid #7cf80c;
+  border-radius: 99px;
+  background: var(--surface);
+}
+.socials a:hover {
+  background: #7cf80c;
+  color: #000;
+}
