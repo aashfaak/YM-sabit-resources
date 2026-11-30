@@ -67,16 +67,23 @@ function render() {
   $("grid").innerHTML = shown
     .map(
       (r, i) => `
-    <button class="card${feature && i === 0 ? " featured" : ""}" data-id="${esc(r.id)}" data-tilt style="--i:${Math.min(i, 8)}">
+    <div class="card${feature && i === 0 ? " featured" : ""}" data-id="${esc(r.id)}" data-tilt style="--i:${Math.min(i, 8)}">
       ${media(r)}
       <span class="card-body">
         ${feature && i === 0 ? `<span class="badge">${t("latest")}</span>` : ""}
         <span class="card-title">${esc(pick(r, "title"))}</span>
         <span class="card-desc">${esc(pick(r, "description"))}</span>
         ${meta(r)}
-        <span class="card-cta">${t("open")}</span>
+        <button class="card-cta">${t("open")}</button>
+        <span class="card-files">${(r.files || [])
+          .filter((f) => downloadUrl(f.url))
+          .map(
+            (f) =>
+              `<a class="file-go" data-dl href="${esc(downloadUrl(f.url))}" target="_blank" rel="noopener">${t("getFiles")}: ${esc(f.label || "File")}</a>`,
+          )
+          .join("")}</span>
       </span>
-    </button>`,
+    </div>`,
     )
     .join("");
 
@@ -99,6 +106,10 @@ function renderChips() {
 }
 
 function renderWallets() {
+  $("causeBody").textContent =
+    (root.lang === "en" && settings.causeEn) ||
+    settings.causeBn ||
+    t("causeText");
   const wallets = ["bkash", "nagad"].filter((k) => settings[k]);
   $("support").hidden = !wallets.length;
   document
@@ -264,7 +275,14 @@ $("chips").addEventListener("click", (e) => {
 });
 $("grid").addEventListener("click", (e) => {
   const card = e.target.closest("[data-id]");
-  if (card) openDetail(card.dataset.id);
+  if (!card) return;
+  const dl = e.target.closest("[data-dl]");
+  if (dl) {
+    burst(dl);
+    countOnce(items.find((r) => String(r.id) === card.dataset.id));
+    return;
+  }
+  openDetail(card.dataset.id);
 });
 $("wallets").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-copy]");

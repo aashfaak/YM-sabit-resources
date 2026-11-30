@@ -1,71 +1,157 @@
 <!doctype html>
 <html lang="bn">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Admin</title>
-  <script src="js/prefs.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <p id="demo" class="demo" hidden>ডেমো mode: এখানে যা করবেন তা save হবে না।</p>
-  <main class="admin">
-    <div class="row"><h1>Admin panel</h1><span><a href="./">Site দেখুন</a> <button id="logout" class="text-btn" hidden>Logout</button></span></div>
-    <p id="boot" role="status">লোড হচ্ছে…</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin</title>
+    <script src="js/prefs.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <p id="demo" class="demo" hidden>
+      ডেমো mode: এখানে যা করবেন তা save হবে না।
+    </p>
+    <main class="admin">
+      <div class="row">
+        <h1>Admin panel</h1>
+        <span
+          ><a href="./">Site দেখুন</a>
+          <button id="logout" class="text-btn" hidden>Logout</button></span
+        >
+      </div>
+      <p id="boot" role="status">লোড হচ্ছে…</p>
 
-    <section id="loginPanel" class="panel" hidden>
-      <form id="loginForm">
-        <label>Email <input name="email" type="email" required autocomplete="username"></label>
-        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
-        <p id="loginError" class="error" role="alert"></p>
-        <button class="btn">Login</button>
-      </form>
-    </section>
-
-    <div id="app" hidden>
-      <section class="panel">
-        <h2 id="formTitle">নতুন resource</h2>
-        <form id="form">
-          <label>নাম <input name="title" required maxlength="150"></label>
-          <label>English নাম (ঐচ্ছিক) <input name="titleEn" maxlength="150"></label>
-          <label>ক্যাটাগরি <input name="category" required maxlength="40" list="cats" placeholder="PDF, Preset, Software…"></label>
-          <datalist id="cats"></datalist>
-          <label>বিস্তারিত <textarea name="description" rows="4" maxlength="3000"></textarea></label>
-          <label>English বিস্তারিত (ঐচ্ছিক) <textarea name="descriptionEn" rows="4" maxlength="3000"></textarea></label>
-          <label>YouTube ভিডিও link <span class="hint">দিলে thumbnail নিজে থেকেই আসবে</span><input name="video" type="url"></label>
-          <label>নিজের thumbnail link (ঐচ্ছিক) <input name="thumb" type="url"></label>
-          <label>অথবা ছবি upload <span class="hint">Cloudinary setup করা থাকলে</span><input id="thumbFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <label>সাইজ (ঐচ্ছিক) <input name="size" maxlength="20" placeholder="12 MB"></label>
-          <div>
-            <strong>ডাউনলোড ফাইল</strong>
-            <p class="hint">Google Drive-এ "Anyone with the link" করে share link paste করুন।</p>
-            <div id="files"></div>
-            <button type="button" id="addFile" class="text-btn">আরেকটা ফাইল যোগ করুন</button>
-          </div>
-          <label class="check"><input name="published" type="checkbox" checked> Site-এ দেখান</label>
-          <p id="formError" class="error" role="alert"></p>
-          <div class="row"><button class="btn" id="saveBtn">Save করুন</button><button type="button" id="cancel" class="text-btn" hidden>Edit বাতিল</button></div>
+      <section id="loginPanel" class="panel" hidden>
+        <form id="loginForm">
+          <label
+            >Email
+            <input name="email" type="email" required autocomplete="username"
+          /></label>
+          <label
+            >Password
+            <input
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+          /></label>
+          <p id="loginError" class="error" role="alert"></p>
+          <button class="btn">Login</button>
         </form>
       </section>
 
-      <section class="panel"><h2>সব resource</h2><div id="list"></div></section>
+      <div id="app" hidden>
+        <section class="panel">
+          <h2 id="formTitle">নতুন resource</h2>
+          <form id="form">
+            <label>নাম <input name="title" required maxlength="150" /></label>
+            <label
+              >English নাম (ঐচ্ছিক) <input name="titleEn" maxlength="150"
+            /></label>
+            <label
+              >ক্যাটাগরি
+              <input
+                name="category"
+                required
+                maxlength="40"
+                list="cats"
+                placeholder="PDF, Preset, Software…"
+            /></label>
+            <datalist id="cats"></datalist>
+            <label
+              >বিস্তারিত
+              <textarea name="description" rows="4" maxlength="3000"></textarea>
+            </label>
+            <label
+              >English বিস্তারিত (ঐচ্ছিক)
+              <textarea
+                name="descriptionEn"
+                rows="4"
+                maxlength="3000"
+              ></textarea>
+            </label>
+            <label
+              >YouTube ভিডিও link
+              <span class="hint">দিলে thumbnail নিজে থেকেই আসবে</span
+              ><input name="video" type="url"
+            /></label>
+            <label
+              >নিজের thumbnail link (ঐচ্ছিক) <input name="thumb" type="url"
+            /></label>
+            <label
+              >অথবা ছবি upload
+              <span class="hint">Cloudinary setup করা থাকলে</span
+              ><input
+                id="thumbFile"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+            /></label>
+            <label
+              >সাইজ (ঐচ্ছিক)
+              <input name="size" maxlength="20" placeholder="12 MB"
+            /></label>
+            <div>
+              <strong>ডাউনলোড ফাইল</strong>
+              <p class="hint">
+                Google Drive-এ "Anyone with the link" করে share link paste করুন।
+              </p>
+              <div id="files"></div>
+              <button type="button" id="addFile" class="text-btn">
+                আরেকটা ফাইল যোগ করুন
+              </button>
+            </div>
+            <label class="check"
+              ><input name="published" type="checkbox" checked /> Site-এ
+              দেখান</label
+            >
+            <p id="formError" class="error" role="alert"></p>
+            <div class="row">
+              <button class="btn" id="saveBtn">Save করুন</button
+              ><button type="button" id="cancel" class="text-btn" hidden>
+                Edit বাতিল
+              </button>
+            </div>
+          </form>
+        </section>
 
-      <section class="panel">
-        <h2>Site settings</h2>
-        <form id="settings">
-          <label>Site-এর নাম <input name="siteName" maxlength="60"></label>
-          <label>YouTube channel link <input name="channelUrl" type="url"></label>
-          <label>বিকাশ নম্বর <input name="bkash" inputmode="tel" maxlength="20"></label>
-          <label>নগদ নম্বর <input name="nagad" inputmode="tel" maxlength="20"></label>
-          <p class="hint">নম্বর ফাঁকা রাখলে সেটা site-এ দেখাবে না।</p>
-          <button class="btn">Settings save করুন</button>
-        </form>
-      </section>
-    </div>
-  </main>
-  <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="js/admin.js"></script>
-</body>
+        <section class="panel">
+          <h2>সব resource</h2>
+          <div id="list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Site settings</h2>
+          <form id="settings">
+            <label>Site-এর নাম <input name="siteName" maxlength="60" /></label>
+            <label
+              >YouTube channel link <input name="channelUrl" type="url"
+            /></label>
+            <label
+              >বিকাশ নম্বর <input name="bkash" inputmode="tel" maxlength="20"
+            /></label>
+            <label
+              >নগদ নম্বর <input name="nagad" inputmode="tel" maxlength="20"
+            /></label>
+            <label
+              >ডোনেশনের লেখা (বাংলা)
+              <textarea name="causeBn" rows="5" maxlength="2000"></textarea>
+            </label>
+            <label
+              >ডোনেশনের লেখা (English, ঐচ্ছিক)
+              <textarea name="causeEn" rows="5" maxlength="2000"></textarea>
+            </label>
+            <p class="hint">নম্বর ফাঁকা রাখলে সেটা site-এ দেখাবে না।</p>
+            <button class="btn">Settings save করুন</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="js/admin.js"></script>
+  </body>
 </html>

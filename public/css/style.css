@@ -1302,3 +1302,71 @@ dialog .cursor-ring {
   padding: 0.1rem 0.7rem;
   font-size: 0.85rem;
 }
+
+/* mobile: উপর ও নিচের nav একই উচ্চতার */
+@media (max-width: 820px) {
+  .nav,
+  body:has(.dock) .dock {
+    height: 64px;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+  }
+  body {
+    padding-bottom: 88px;
+  }
+}
+
+.card {
+  cursor: pointer;
+}
+.card-cta {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0.4rem 0 0;
+}
+.card-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.card-files a {
+  position: relative;
+  z-index: 1;
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 820px) {
+  .topbar .nav,
+  body .dock {
+    box-sizing: border-box !important;
+    height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    align-items: center !important;
+  }
+  body .dock {
+    left: 16px !important;
+    right: 16px !important;
+  }
+}
+/* নিচের nav-এর button highlight */
+.dock a {
+  background: var(--tag);
+  color: var(--accent);
+  border: 1px solid #7cf80c;
+  border-radius: 99px;
+  padding: 0.35rem 0.75rem;
+}
+.dock a:active,
+.dock a:focus-visible {
+  background: #7cf80c;
+  color: #000;
+}
+/* mouse-এর পেছনের circle বন্ধ */
+.cursor-ring {
+  display: none !important;
+}
