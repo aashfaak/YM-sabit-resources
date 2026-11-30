@@ -1353,19 +1353,7 @@ dialog .cursor-ring {
     right: 16px !important;
   }
 }
-/* নিচের nav-এর button highlight */
-.dock a {
-  background: var(--tag);
-  color: var(--accent);
-  border: 1px solid #7cf80c;
-  border-radius: 99px;
-  padding: 0.35rem 0.75rem;
-}
-.dock a:active,
-.dock a:focus-visible {
-  background: #7cf80c;
-  color: #000;
-}
+
 /* mouse-এর পেছনের circle বন্ধ */
 .cursor-ring {
   display: none !important;
